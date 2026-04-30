@@ -19,7 +19,7 @@ class Borrow(models.Model):
     book = models.ForeignKey(Book,on_delete=models.CASCADE)
     borrowed_date = models.DateTimeField(auto_now_add=True)
     due_date = models.DateField()
-    returned_date = models.DateField()
+    returned_date = models.DateField(null=True,blank=True)
 
     def __str__(self):
         return f'{self.user.username} borrowed {self.book.title} at {self.borrowed_date}'

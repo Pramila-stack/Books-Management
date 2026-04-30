@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>My borrowed Books</h1>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+            <th>Borrowed Date</th>
+            <th>Due Date Date</th>
+            <th>Image</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for borrow in borrowedbooks %}
+        <tr>
+            <td>{{ borrow.book.title }}</td>
+            <td>{{ borrow.book.author }}</td>
+            <td>{{ borrow.book.isbn }}</td>
+            <td>{{ borrow.borrowed_date }}</td>
+            <td>{{ borrow.due_date }}</td>
+            <td>
+                <img src="{{ borrow.book.image.url }}" alt="" width="50" height="50">
+            </td>
+            <td>
+                {% if borrow.returned_date %} 
+                    Returned
+                {% else %}
+                    Borrowed
+                {% endif %}
+            </td>
+
+            <td>
+                {% if borrow.returned_date %}
+                    Returned
+                {% else %}
+                    <a href="{% url 'return' borrow.pk %}" class="btn btn-outline-danger">Return</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        
+    </tbody>
+
+
+
+
+
+</table>
+
+
+
+
+{% endblock content %}

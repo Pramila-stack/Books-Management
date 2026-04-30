@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+
+  <div class="col">
+    <div class="card h-100 m-2">
+
+      <a href="" class="text-decoration-none text-dark">
+        <img src="{{ book.image.url }}" class="card-img-top" alt="..." width="350" height="350">
+      </a>
+
+      <div class="card-body">
+        <h4 class="card-title">
+          <a href="" class="text-decoration-none text-dark">{{ book.title }}</a></h4>
+
+        <p class="card-text"><strong>Author:</strong>{{ book.author }}</p>
+        <p class="card-text"><strong>ISBN:</strong>{{ book.isbn }}</p>
+
+        <p class="card-text"><strong>Status:</strong>
+          {% if book.is_available %}
+          Available
+          {% else %}
+          Not Available
+          {% endif %}
+        </p>
+
+        <p class="card-text">
+            {% if book.is_available %}
+                <a href="{% url 'borrow-book' book.pk %}" class="btn btn-outline-secondary">Borrow this book</a>
+            {% else %}
+                ---
+            {% endif %}
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+{% endblock content %}
